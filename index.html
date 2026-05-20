@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f2a21" />
+<title id="page-title">Yılmaz Gayrimenkul</title>
+<meta id="meta-description" name="description" content="" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="config.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          forest: {
+            950: '#081511', 900: '#0f2a21', 800: '#15392e',
+            700: '#1e4a3c', 600: '#2a5c4d',
+          },
+          cream: { 50: '#fbf7ee', 100: '#f5efe1', 200: '#ebe1c9', 300: '#ddcfae' },
+          gold:  { 400: '#c9a878', 500: '#b8935e', 600: '#9b7846', 700: '#7d5f37' },
+          ink: '#0a0a0a',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+          sans:  ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+        letterSpacing: {
+          'editorial': '-0.02em',
+          'editorial-tight': '-0.035em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Inter', sans-serif; background: #fbf7ee; color: #0a0a0a; overflow-x: hidden; }
+  ::selection { background: #0f2a21; color: #f5efe1; }
+
+  .font-serif-display {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 80ms; }
+  .reveal-delay-2 { transition-delay: 160ms; }
+  .reveal-delay-3 { transition-delay: 240ms; }
+  .reveal-delay-4 { transition-delay: 320ms; }
+
+  .hero-headline { line-height: 0.92; letter-spacing: -0.04em; }
+  .hero-headline span.italic-accent { font-style: italic; font-weight: 400; }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0; bottom: -6px; width: 100%;
+    height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .listing-card { overflow: hidden; }
+  .listing-card .img-wrap { overflow: hidden; }
+  .listing-card .img-wrap img { transition: transform 1.4s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+  .listing-card:hover .img-wrap img { transform: scale(1.06); }
+
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: currentColor; margin: 5px 0; transition: transform .4s, opacity .3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu { transform: translateX(100%); transition: transform .55s cubic-bezier(.7,0,.2,1); }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+  .mobile-menu.open a { opacity: 1; transform: none; }
+  .mobile-menu.open a:nth-child(1) { transition-delay: .15s; }
+  .mobile-menu.open a:nth-child(2) { transition-delay: .22s; }
+  .mobile-menu.open a:nth-child(3) { transition-delay: .29s; }
+  .mobile-menu.open a:nth-child(4) { transition-delay: .36s; }
+  .mobile-menu.open a:nth-child(5) { transition-delay: .43s; }
+
+  @keyframes nudge { 0%,100% { transform: translateY(0); opacity: .7;} 50% { transform: translateY(8px); opacity: 1;} }
+  .nudge { animation: nudge 2.2s ease-in-out infinite; }
+
+  .stat-divider { background: linear-gradient(to right, rgba(15,42,33,.25), transparent); height: 1px; }
+
+  .service-card { position: relative; padding-top: 32px; border-top: 1px solid rgba(15,42,33,.15); transition: border-color .4s ease; }
+  .service-card:hover { border-color: #0f2a21; }
+  .service-card .arrow { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .service-card:hover .arrow { transform: translate(6px, -6px); }
+
+  .area-card .area-img { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .area-card:hover .area-img { transform: scale(1.08); }
+  .area-card .area-overlay { transition: background .5s ease; }
+  .area-card:hover .area-overlay { background: linear-gradient(to top, rgba(8,21,17,.85) 0%, rgba(8,21,17,.45) 60%, rgba(8,21,17,.2) 100%); }
+
+  .modal { opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+  .modal.open { opacity: 1; pointer-events: auto; }
+  .modal-inner { transform: translateY(24px) scale(.99); transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .modal.open .modal-inner { transform: none; }
+  body.modal-locked { overflow: hidden; }
+
+  .gal-thumb { opacity: .55; transition: opacity .3s ease, outline-color .3s ease; outline: 2px solid transparent; outline-offset: 2px; }
+  .gal-thumb.active { opacity: 1; outline-color: #b8935e; }
+
+  .toast { transform: translateY(120%); transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .toast.show { transform: translateY(0); }
+
+  select, input { font-family: inherit; }
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='1.5'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right .75rem center; background-size: 16px; padding-right: 2.25rem; }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
+
+  .grain { position: relative; }
+  .grain::after {
+    content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode: overlay; opacity:.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .map-frame { filter: grayscale(20%) contrast(95%); }
+
+  @media (max-width: 768px) {
+    .hero-headline { font-size: clamp(3rem, 14vw, 5.5rem); }
+  }
+</style>
+</head>
+<body class="bg-cream-50 text-ink antialiased">
+
+<!-- ============== NAVIGATION ============== -->
+<header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-5 md:py-6 flex items-center justify-between">
+    <a href="#top" class="flex items-baseline gap-2 select-none">
+      <span class="nav-logo nav-logo-main font-serif-display text-2xl md:text-[26px] tracking-editorial-tight"></span>
+      <span class="nav-logo nav-logo-sub text-[10px] tracking-[0.28em] uppercase font-medium opacity-80"></span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-10 text-[13px] font-medium tracking-wide">
+      <a href="#top" class="nav-link nav-text">Anasayfa</a>
+      <a href="#listings" class="nav-link nav-text">İlanlar</a>
+      <a href="#about" class="nav-link nav-text">Hakkımızda</a>
+      <a href="#services" class="nav-link nav-text">Hizmetler</a>
+      <a href="#contact" class="nav-link nav-text">İletişim</a>
+    </nav>
+
+    <a id="nav-phone-cta" href="#" class="hidden md:inline-flex items-center gap-2 nav-cta text-[13px] font-medium px-5 py-2.5 rounded-full border transition-colors duration-300">
+      <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+      <span class="nav-phone-text"></span>
+    </a>
+
+    <button id="hamburger" aria-label="Menüyü aç" class="md:hidden hamburger nav-text -mr-2 p-2">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 bg-forest-900 text-cream-100 flex flex-col px-8 pt-28 pb-12 md:hidden">
+  <div class="flex-1 flex flex-col gap-7 font-serif-display text-5xl tracking-editorial">
+    <a href="#top" class="mobile-link">Anasayfa</a>
+    <a href="#listings" class="mobile-link">İlanlar</a>
+    <a href="#about" class="mobile-link">Hakkımızda</a>
+    <a href="#services" class="mobile-link">Hizmetler</a>
+    <a href="#contact" class="mobile-link">İletişim</a>
+  </div>
+  <div class="border-t border-cream-100/10 pt-6 flex flex-col gap-3 text-sm">
+    <a id="mob-phone" href="#" class="flex items-center gap-3 opacity-90">
+      <i data-lucide="phone" class="w-4 h-4 text-gold-500"></i>
+      <span class="mob-phone-text"></span>
+    </a>
+    <a id="mob-email" href="#" class="flex items-center gap-3 opacity-90">
+      <i data-lucide="mail" class="w-4 h-4 text-gold-500"></i>
+      <span class="mob-email-text"></span>
+    </a>
+    <a id="mob-wa" href="#" class="flex items-center gap-3 opacity-90">
+      <i data-lucide="message-circle" class="w-4 h-4 text-gold-500"></i>
+      WhatsApp ile yazın
+    </a>
+  </div>
+</div>
+
+<!-- ============== HERO ============== -->
+<section id="top" class="relative min-h-[100svh] w-full overflow-hidden bg-forest-900 text-cream-100">
+  <div class="absolute inset-0">
+    <img id="hero-bg" src="" alt="" class="w-full h-full object-cover object-center" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-b from-forest-950/65 via-forest-950/35 to-forest-950/85"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-forest-950/45 via-transparent to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 pt-28 md:pt-36">
+    <div class="flex items-center justify-between text-[11px] tracking-[0.3em] uppercase opacity-80">
+      <span class="hidden md:inline">Isparta · est. 2008</span>
+      <span class="hidden md:inline">Butik Gayrimenkul Danışmanlığı</span>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 mt-12 md:mt-20">
+    <p class="eyebrow text-gold-400 mb-6 md:mb-8">— Premium Portföy</p>
+    <h1 class="hero-headline font-serif-display text-[3.4rem] sm:text-[5rem] md:text-[7.2rem] lg:text-[9rem] tracking-editorial-tight">
+      <span id="hero-name-main"></span><br id="hero-name-br" />
+      <span id="hero-name-accent" class="italic-accent text-gold-400"></span>
+    </h1>
+    <p id="hero-tagline" class="mt-8 md:mt-10 max-w-xl text-base md:text-lg leading-relaxed text-cream-100/80 font-light">
+      Isparta'nın en seçkin konutları, villaları ve yatırım arsaları —
+      tek bir butik danışmanın ayrıcalıklı portföyünde buluşuyor.
+    </p>
+  </div>
+
+  <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-10 mt-12 md:mt-24">
+    <form onsubmit="event.preventDefault(); showToast('Aramanız için en uygun ilanlar listelendi.');" class="bg-cream-50/10 backdrop-blur-md border border-cream-100/15 rounded-2xl p-3 md:p-2 flex flex-col md:flex-row md:items-stretch gap-2 md:gap-0 shadow-2xl shadow-forest-950/20">
+      <label class="flex-1 px-4 md:px-5 py-3 md:py-3.5 md:border-r md:border-cream-100/15">
+        <span class="block text-[10px] tracking-[0.22em] uppercase text-cream-100/55 mb-1">Tip</span>
+        <select class="w-full bg-transparent text-cream-100 text-sm font-medium focus:outline-none">
+          <option class="text-ink" value="">Tümü</option>
+          <option class="text-ink">Daire</option>
+          <option class="text-ink">Villa</option>
+          <option class="text-ink">Arsa</option>
+          <option class="text-ink">İşyeri</option>
+        </select>
+      </label>
+      <label class="flex-1 px-4 md:px-5 py-3 md:py-3.5 md:border-r md:border-cream-100/15">
+        <span class="block text-[10px] tracking-[0.22em] uppercase text-cream-100/55 mb-1">Bölge</span>
+        <select id="search-bolge" class="w-full bg-transparent text-cream-100 text-sm font-medium focus:outline-none">
+          <option class="text-ink" value="">Tüm Bölgeler</option>
+        </select>
+      </label>
+      <label class="flex-1 px-4 md:px-5 py-3 md:py-3.5">
+        <span class="block text-[10px] tracking-[0.22em] uppercase text-cream-100/55 mb-1">Fiyat Aralığı</span>
+        <select class="w-full bg-transparent text-cream-100 text-sm font-medium focus:outline-none">
+          <option class="text-ink" value="">Fark Etmez</option>
+          <option class="text-ink">0 – 3.000.000 ₺</option>
+          <option class="text-ink">3.000.000 – 6.000.000 ₺</option>
+          <option class="text-ink">6.000.000 – 10.000.000 ₺</option>
+          <option class="text-ink">10.000.000 ₺ ve üzeri</option>
+        </select>
+      </label>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-forest-950 font-medium text-sm tracking-wide px-7 py-4 md:py-3 rounded-xl md:rounded-xl transition-colors duration-300">
+        <i data-lucide="search" class="w-4 h-4"></i> Ara
+      </button>
+    </form>
+  </div>
+
+  <a href="#listings" class="absolute z-10 bottom-8 left-1/2 -translate-x-1/2 nudge flex flex-col items-center gap-2 text-[10px] tracking-[0.28em] uppercase text-cream-100/70">
+    <span>Keşfet</span>
+    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+  </a>
+</section>
+
+<!-- ============== FEATURED LISTINGS ============== -->
+<section id="listings" class="bg-cream-50 py-20 md:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-20 reveal">
+      <div>
+        <p class="eyebrow text-gold-600 mb-4">— Portföy</p>
+        <h2 class="font-serif-display text-5xl md:text-7xl tracking-editorial-tight leading-[0.95]">
+          Öne Çıkan<br /><span class="italic">İlanlar</span>
+        </h2>
+      </div>
+      <p class="max-w-md text-ink/65 text-[15px] leading-relaxed">
+        Her bir mülk, lokasyonu, mimarisi ve yatırım değeri özenle değerlendirildikten sonra portföyümüze dahil edilir.
+      </p>
+    </div>
+
+    <!-- Listings rendered into this container by JS -->
+    <div id="listings-grid" class="grid grid-cols-12 gap-4 md:gap-6"></div>
+
+    <div class="mt-14 md:mt-20 flex justify-center reveal">
+      <a href="#contact" class="inline-flex items-center gap-3 text-sm tracking-wide border-b border-forest-900 pb-1 hover:text-gold-700 hover:border-gold-700 transition-colors">
+        Tüm Portföyü İnceleyin
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section id="about" class="bg-cream-100 py-20 md:py-32 grain">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+
+    <div class="grid grid-cols-12 gap-8 md:gap-16 items-start">
+      <div class="col-span-12 md:col-span-7 reveal">
+        <p class="eyebrow text-gold-600 mb-5">— Hakkımızda</p>
+        <h2 class="font-serif-display text-5xl md:text-7xl tracking-editorial-tight leading-[0.95] mb-10">
+          Isparta'nın<br />
+          <span class="italic">butik</span> danışmanı.
+        </h2>
+        <div id="about-paragraphs" class="space-y-5 text-[15px] md:text-[16px] leading-[1.75] text-ink/75 max-w-xl"></div>
+      </div>
+
+      <div class="col-span-12 md:col-span-5 reveal reveal-delay-2">
+        <div class="relative">
+          <div class="overflow-hidden rounded-2xl">
+            <img id="about-photo" src="" alt="" class="w-full h-[460px] md:h-[560px] object-cover" loading="lazy" />
+          </div>
+          <div class="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-8 bg-forest-900 text-cream-100 p-6 md:p-7 rounded-2xl max-w-[260px] shadow-xl shadow-forest-950/10">
+            <p id="kurucu-ad" class="font-serif-display text-2xl mb-1"></p>
+            <p id="kurucu-unvan" class="text-[11px] tracking-[0.22em] uppercase text-gold-400 mb-3"></p>
+            <p id="kurucu-alinti" class="text-[13px] leading-relaxed text-cream-100/75"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-24 md:mt-32 grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/10 reveal">
+      <div class="bg-cream-100 p-8 md:p-12">
+        <p data-counter-key="satilanMulk" class="font-serif-display text-6xl md:text-8xl tracking-editorial-tight leading-none mb-3">0</p>
+        <div class="stat-divider w-12 mb-4"></div>
+        <p class="text-[11px] tracking-[0.22em] uppercase text-ink/60">Satılan Mülk</p>
+      </div>
+      <div class="bg-cream-100 p-8 md:p-12">
+        <p data-counter-key="mutluMusteri" class="font-serif-display text-6xl md:text-8xl tracking-editorial-tight leading-none mb-3">0</p>
+        <div class="stat-divider w-12 mb-4"></div>
+        <p class="text-[11px] tracking-[0.22em] uppercase text-ink/60">Mutlu Müşteri</p>
+      </div>
+      <div class="bg-cream-100 p-8 md:p-12">
+        <p data-counter-key="hizmetYili" class="font-serif-display text-6xl md:text-8xl tracking-editorial-tight leading-none mb-3">0</p>
+        <div class="stat-divider w-12 mb-4"></div>
+        <p class="text-[11px] tracking-[0.22em] uppercase text-ink/60">Yıllık Tecrübe</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICES ============== -->
+<section id="services" class="bg-cream-50 py-20 md:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+
+    <div class="grid grid-cols-12 gap-8 mb-14 md:mb-24">
+      <div class="col-span-12 md:col-span-5 reveal">
+        <p class="eyebrow text-gold-600 mb-5">— Hizmetlerimiz</p>
+        <h2 class="font-serif-display text-5xl md:text-7xl tracking-editorial-tight leading-[0.95]">
+          Uçtan uca<br />
+          <span class="italic">gayrimenkul</span><br />deneyimi.
+        </h2>
+      </div>
+      <div class="col-span-12 md:col-span-6 md:col-start-7 flex md:items-end reveal reveal-delay-1">
+        <p class="text-ink/65 text-[15px] leading-relaxed max-w-md">
+          Mülk arayışından sözleşmenin imzasına, satış sonrası yönetimden yatırım stratejisine kadar her aşamada yanınızdayız.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/10">
+      <div class="service-card group bg-cream-50 p-8 md:p-10 reveal">
+        <div class="flex items-start justify-between mb-8">
+          <span class="font-serif-display text-3xl text-gold-600">01</span>
+          <i data-lucide="arrow-up-right" class="arrow w-5 h-5 text-ink/40 group-hover:text-forest-900"></i>
+        </div>
+        <h3 class="font-serif-display text-2xl tracking-editorial mb-4">Konut Satışı</h3>
+        <p class="text-[14px] leading-relaxed text-ink/65">
+          Doğru fiyatlama, profesyonel görseller ve özenli alıcı eşleştirmesi ile mülkünüze gerçek değerini kazandırıyoruz.
+        </p>
+      </div>
+
+      <div class="service-card group bg-cream-50 p-8 md:p-10 reveal reveal-delay-1">
+        <div class="flex items-start justify-between mb-8">
+          <span class="font-serif-display text-3xl text-gold-600">02</span>
+          <i data-lucide="arrow-up-right" class="arrow w-5 h-5 text-ink/40 group-hover:text-forest-900"></i>
+        </div>
+        <h3 class="font-serif-display text-2xl tracking-editorial mb-4">Konut Kiralama</h3>
+        <p class="text-[14px] leading-relaxed text-ink/65">
+          Uzun süreli kiralamadan kısa dönem yönetimine; doğru kiracı, doğru sözleşme ve güvenli tahsilat.
+        </p>
+      </div>
+
+      <div class="service-card group bg-cream-50 p-8 md:p-10 reveal reveal-delay-2">
+        <div class="flex items-start justify-between mb-8">
+          <span class="font-serif-display text-3xl text-gold-600">03</span>
+          <i data-lucide="arrow-up-right" class="arrow w-5 h-5 text-ink/40 group-hover:text-forest-900"></i>
+        </div>
+        <h3 class="font-serif-display text-2xl tracking-editorial mb-4">Ticari Gayrimenkul</h3>
+        <p class="text-[14px] leading-relaxed text-ink/65">
+          Dükkan, ofis ve yatırımlık ticari portföy. Bölgenin trafik ve müşteri dinamiklerine hakim danışmanlık.
+        </p>
+      </div>
+
+      <div class="service-card group bg-cream-50 p-8 md:p-10 reveal reveal-delay-3">
+        <div class="flex items-start justify-between mb-8">
+          <span class="font-serif-display text-3xl text-gold-600">04</span>
+          <i data-lucide="arrow-up-right" class="arrow w-5 h-5 text-ink/40 group-hover:text-forest-900"></i>
+        </div>
+        <h3 class="font-serif-display text-2xl tracking-editorial mb-4">Yatırım Danışmanlığı</h3>
+        <p class="text-[14px] leading-relaxed text-ink/65">
+          Şehir gelişimini okuyarak yatırımcılarımız için orta ve uzun vadeli en doğru fırsatları belirliyoruz.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== AREAS ============== -->
+<section id="areas" class="bg-forest-900 text-cream-100 py-20 md:py-32 grain">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+
+    <div class="grid grid-cols-12 mb-14 md:mb-20 gap-8">
+      <div class="col-span-12 md:col-span-7 reveal">
+        <p class="eyebrow text-gold-400 mb-5">— Hizmet Bölgelerimiz</p>
+        <h2 class="font-serif-display text-5xl md:text-7xl tracking-editorial-tight leading-[0.95]">
+          Isparta'nın<br /><span class="italic">her mahallesi</span> bizim sahamız.
+        </h2>
+      </div>
+      <p class="col-span-12 md:col-span-4 md:col-start-9 md:self-end text-cream-100/65 text-[15px] leading-relaxed reveal reveal-delay-1">
+        Şehrin merkezinden gelişmekte olan bölgelerine kadar; sokak sokak tanıdığımız değerleri sizinle paylaşıyoruz.
+      </p>
+    </div>
+
+    <div id="areas-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5"></div>
+  </div>
+</section>
+
+<!-- ============== TESTIMONIALS ============== -->
+<section id="testimonials" class="bg-cream-100 py-20 md:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+
+    <div class="grid grid-cols-12 gap-8 mb-14 md:mb-20">
+      <div class="col-span-12 md:col-span-8 reveal">
+        <p class="eyebrow text-gold-600 mb-5">— Müşteri Yorumları</p>
+        <h2 class="font-serif-display text-5xl md:text-7xl tracking-editorial-tight leading-[0.95]">
+          Bizi anlatan,<br /><span class="italic">müşterilerimiz.</span>
+        </h2>
+      </div>
+    </div>
+
+    <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8"></div>
+  </div>
+</section>
+
+<!-- ============== CTA ============== -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0">
+    <img id="cta-bg" src="" alt="" class="w-full h-full object-cover" loading="lazy" />
+    <div class="absolute inset-0 bg-forest-950/75"></div>
+  </div>
+  <div class="relative max-w-[1400px] mx-auto px-6 md:px-10 py-24 md:py-40 text-cream-100">
+    <div class="max-w-3xl reveal">
+      <p class="eyebrow text-gold-400 mb-6">— İletişime Geçin</p>
+      <h2 class="font-serif-display text-4xl sm:text-5xl md:text-7xl tracking-editorial-tight leading-[1.02] mb-10">
+        Hayalinizdeki <span class="italic">mülkü</span><br /> birlikte bulalım.
+      </h2>
+      <p class="text-cream-100/75 text-base md:text-lg max-w-xl mb-10 leading-relaxed">
+        Bir telefon görüşmesi yeterli. Önceliklerinizi dinler, size en uygun mülkleri ön elemeden geçirip yalnızca değer olanları sunarız.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-forest-950 font-medium text-sm tracking-wide px-7 py-4 rounded-full transition-colors duration-300">
+          İletişime Geçin <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a id="cta-phone" href="#" class="inline-flex items-center justify-center gap-2 border border-cream-100/30 hover:border-cream-100 text-cream-100 font-medium text-sm tracking-wide px-7 py-4 rounded-full transition-colors duration-300">
+          <i data-lucide="phone" class="w-4 h-4"></i> <span class="cta-phone-text"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section id="contact" class="bg-cream-50 py-20 md:py-32">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+
+    <div class="grid grid-cols-12 gap-8 md:gap-16 mb-16 md:mb-24">
+      <div class="col-span-12 md:col-span-7 reveal">
+        <p class="eyebrow text-gold-600 mb-5">— İletişim</p>
+        <h2 class="font-serif-display text-5xl md:text-7xl tracking-editorial-tight leading-[0.95]">
+          Bir kahve<br /><span class="italic">içelim mi?</span>
+        </h2>
+      </div>
+      <p class="col-span-12 md:col-span-5 md:self-end text-ink/65 text-[15px] leading-relaxed reveal reveal-delay-1">
+        Ofisimize uğrayın, dilerseniz arayın ya da WhatsApp üzerinden yazın. Aynı gün içinde dönüş yapıyoruz.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-8 md:gap-12">
+
+      <div class="col-span-12 md:col-span-5 reveal">
+        <div class="space-y-8">
+          <div>
+            <p class="text-[10px] tracking-[0.28em] uppercase text-gold-700 mb-2">Adres</p>
+            <p id="contact-adres" class="font-serif-display text-xl leading-snug"></p>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <p class="text-[10px] tracking-[0.28em] uppercase text-gold-700 mb-2">Telefon</p>
+              <a id="contact-phone" href="#" class="block font-serif-display text-xl"></a>
+            </div>
+            <div>
+              <p class="text-[10px] tracking-[0.28em] uppercase text-gold-700 mb-2">E-posta</p>
+              <a id="contact-email" href="#" class="block font-serif-display text-base break-all"></a>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <p class="text-[10px] tracking-[0.28em] uppercase text-gold-700 mb-2">Çalışma Saatleri</p>
+              <p id="contact-hours" class="font-serif-display text-base leading-snug"></p>
+            </div>
+            <div>
+              <p class="text-[10px] tracking-[0.28em] uppercase text-gold-700 mb-2">WhatsApp</p>
+              <a id="contact-wa" href="#" class="inline-flex items-center gap-2 font-serif-display text-base">
+                Hemen yazın <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-7 reveal reveal-delay-1">
+        <div class="overflow-hidden rounded-2xl border border-ink/10 h-[360px] md:h-[460px]">
+          <iframe id="map-frame" class="map-frame w-full h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+        </div>
+      </div>
+    </div>
+
+    <form id="contact-form" class="mt-16 md:mt-24 max-w-3xl mx-auto reveal" onsubmit="handleContactSubmit(event)">
+      <h3 class="font-serif-display text-3xl md:text-4xl tracking-editorial-tight mb-8 text-center">
+        Bize <span class="italic">mesaj</span> bırakın
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <label class="block">
+          <span class="block text-[10px] tracking-[0.22em] uppercase text-ink/55 mb-2">Ad Soyad</span>
+          <input required type="text" name="name" class="w-full bg-transparent border-b border-ink/25 focus:border-forest-900 outline-none py-2.5 text-[15px]" />
+        </label>
+        <label class="block">
+          <span class="block text-[10px] tracking-[0.22em] uppercase text-ink/55 mb-2">Telefon</span>
+          <input required type="tel" name="phone" class="w-full bg-transparent border-b border-ink/25 focus:border-forest-900 outline-none py-2.5 text-[15px]" />
+        </label>
+      </div>
+      <label class="block mb-8">
+        <span class="block text-[10px] tracking-[0.22em] uppercase text-ink/55 mb-2">Mesajınız</span>
+        <textarea required name="message" rows="4" class="w-full bg-transparent border-b border-ink/25 focus:border-forest-900 outline-none py-2.5 text-[15px] resize-none"></textarea>
+      </label>
+      <div class="flex justify-center">
+        <button type="submit" class="inline-flex items-center gap-3 bg-forest-900 hover:bg-forest-800 text-cream-50 text-sm tracking-wide font-medium px-9 py-4 rounded-full transition-colors duration-300">
+          Gönder <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="bg-forest-950 text-cream-100/80 pt-20 pb-8 grain">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+    <div class="grid grid-cols-12 gap-10 md:gap-16 pb-14 border-b border-cream-100/10">
+      <div class="col-span-12 md:col-span-5">
+        <a href="#top" class="flex items-baseline gap-2">
+          <span class="footer-logo-main font-serif-display text-3xl text-cream-50 tracking-editorial-tight"></span>
+          <span class="footer-logo-sub text-[10px] tracking-[0.28em] uppercase font-medium text-cream-100/60"></span>
+        </a>
+        <p id="footer-slogan" class="mt-5 text-[14px] leading-relaxed max-w-sm text-cream-100/55"></p>
+        <div class="flex items-center gap-3 mt-7">
+          <a id="social-instagram" href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-cream-100/15 hover:border-gold-400 hover:text-gold-400 flex items-center justify-center transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a id="social-facebook" href="#" aria-label="Facebook" class="w-10 h-10 rounded-full border border-cream-100/15 hover:border-gold-400 hover:text-gold-400 flex items-center justify-center transition-colors">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a id="social-whatsapp" href="#" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-cream-100/15 hover:border-gold-400 hover:text-gold-400 flex items-center justify-center transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-span-6 md:col-span-2">
+        <p class="text-[10px] tracking-[0.28em] uppercase text-gold-400 mb-5">Menü</p>
+        <ul class="space-y-2.5 text-[14px]">
+          <li><a href="#top" class="hover:text-gold-400 transition-colors">Anasayfa</a></li>
+          <li><a href="#listings" class="hover:text-gold-400 transition-colors">İlanlar</a></li>
+          <li><a href="#about" class="hover:text-gold-400 transition-colors">Hakkımızda</a></li>
+          <li><a href="#services" class="hover:text-gold-400 transition-colors">Hizmetler</a></li>
+          <li><a href="#contact" class="hover:text-gold-400 transition-colors">İletişim</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-6 md:col-span-2">
+        <p class="text-[10px] tracking-[0.28em] uppercase text-gold-400 mb-5">Hizmetler</p>
+        <ul class="space-y-2.5 text-[14px]">
+          <li>Konut Satışı</li>
+          <li>Konut Kiralama</li>
+          <li>Ticari Gayrimenkul</li>
+          <li>Yatırım Danışmanlığı</li>
+        </ul>
+      </div>
+
+      <div class="col-span-12 md:col-span-3">
+        <p class="text-[10px] tracking-[0.28em] uppercase text-gold-400 mb-5">İletişim</p>
+        <ul class="space-y-2.5 text-[14px]">
+          <li id="footer-adres" class="leading-relaxed text-cream-100/70"></li>
+          <li><a id="footer-phone" href="#" class="hover:text-gold-400 transition-colors"></a></li>
+          <li><a id="footer-email" href="#" class="hover:text-gold-400 transition-colors break-all"></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-[12px] text-cream-100/45">
+      <p>© <span id="year"></span> <span class="footer-copyright-name"></span>. Tüm hakları saklıdır.</p>
+      <p class="tracking-wide">Tasarım: <a href="#" class="hover:text-gold-400 transition-colors" id="designer-name"></a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============== LISTING MODAL ============== -->
+<div id="listing-modal" class="modal fixed inset-0 z-[60] bg-forest-950/80 backdrop-blur-sm flex items-center justify-center p-3 md:p-8" onclick="if(event.target===this) closeModal()">
+  <div class="modal-inner relative bg-cream-50 w-full max-w-6xl max-h-[94vh] rounded-2xl overflow-hidden grid grid-cols-12 shadow-2xl">
+
+    <button onclick="closeModal()" aria-label="Kapat" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cream-50/90 backdrop-blur-sm border border-ink/10 hover:bg-forest-900 hover:text-cream-50 flex items-center justify-center transition-colors">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+
+    <div class="col-span-12 md:col-span-7 relative bg-forest-900 h-[42vh] md:h-auto">
+      <div id="modal-gallery" class="relative w-full h-full">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <button onclick="modalPrev()" aria-label="Önceki" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream-50/90 hover:bg-cream-50 flex items-center justify-center transition-colors">
+        <i data-lucide="chevron-left" class="w-5 h-5 text-ink"></i>
+      </button>
+      <button onclick="modalNext()" aria-label="Sonraki" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream-50/90 hover:bg-cream-50 flex items-center justify-center transition-colors">
+        <i data-lucide="chevron-right" class="w-5 h-5 text-ink"></i>
+      </button>
+      <div id="modal-thumbs" class="absolute bottom-3 left-3 right-3 flex gap-2 justify-center"></div>
+    </div>
+
+    <div class="col-span-12 md:col-span-5 overflow-y-auto max-h-[52vh] md:max-h-[94vh]">
+      <div class="p-6 md:p-9">
+        <div class="flex items-center gap-2 mb-4">
+          <span id="m-type" class="bg-forest-900 text-cream-100 text-[10px] tracking-[0.2em] uppercase font-medium px-2.5 py-1 rounded-full"></span>
+          <span id="m-area" class="text-[10px] tracking-[0.28em] uppercase text-gold-700"></span>
+        </div>
+        <h3 id="m-title" class="font-serif-display text-3xl md:text-4xl tracking-editorial-tight leading-[1.05] mb-2"></h3>
+        <p id="m-location" class="text-[13px] text-ink/60 mb-5"></p>
+        <p id="m-price" class="font-serif-display text-3xl md:text-4xl text-forest-900 mb-7"></p>
+
+        <div class="grid grid-cols-3 gap-2 mb-7">
+          <div class="bg-cream-100 p-3 rounded-lg">
+            <p class="text-[9px] tracking-[0.2em] uppercase text-ink/50 mb-1">Alan</p>
+            <p id="m-sqm" class="font-serif-display text-base"></p>
+          </div>
+          <div class="bg-cream-100 p-3 rounded-lg">
+            <p class="text-[9px] tracking-[0.2em] uppercase text-ink/50 mb-1">Oda</p>
+            <p id="m-rooms" class="font-serif-display text-base"></p>
+          </div>
+          <div class="bg-cream-100 p-3 rounded-lg">
+            <p class="text-[9px] tracking-[0.2em] uppercase text-ink/50 mb-1">Banyo</p>
+            <p id="m-baths" class="font-serif-display text-base"></p>
+          </div>
+          <div class="bg-cream-100 p-3 rounded-lg">
+            <p class="text-[9px] tracking-[0.2em] uppercase text-ink/50 mb-1">Kat</p>
+            <p id="m-floor" class="font-serif-display text-base"></p>
+          </div>
+          <div class="bg-cream-100 p-3 rounded-lg">
+            <p class="text-[9px] tracking-[0.2em] uppercase text-ink/50 mb-1">Isıtma</p>
+            <p id="m-heating" class="font-serif-display text-base"></p>
+          </div>
+          <div class="bg-cream-100 p-3 rounded-lg">
+            <p class="text-[9px] tracking-[0.2em] uppercase text-ink/50 mb-1">Otopark</p>
+            <p id="m-parking" class="font-serif-display text-base"></p>
+          </div>
+        </div>
+
+        <div id="m-desc" class="space-y-3 text-[14px] leading-relaxed text-ink/75 mb-7"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-5 border-t border-ink/10">
+          <a id="m-whatsapp" href="#" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 bg-forest-900 hover:bg-forest-800 text-cream-50 text-[13px] font-medium tracking-wide px-5 py-3.5 rounded-full transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp ile İletişim
+          </a>
+          <a id="m-phone" href="#" class="flex-1 inline-flex items-center justify-center gap-2 border border-forest-900 hover:bg-forest-900 hover:text-cream-50 text-forest-900 text-[13px] font-medium tracking-wide px-5 py-3.5 rounded-full transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i> Telefon Et
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== TOAST ============== -->
+<div id="toast" class="toast fixed bottom-6 right-6 left-6 md:left-auto md:right-8 md:bottom-8 z-[70] max-w-sm bg-forest-900 text-cream-50 px-5 py-4 rounded-xl shadow-2xl border-l-2 border-gold-500 flex items-start gap-3">
+  <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5"></i>
+  <p id="toast-text" class="text-[14px] leading-snug">Mesajınız iletildi, en kısa sürede dönüş yapılacaktır.</p>
+</div>
+
+<!-- ============== SCRIPTS ============== -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  /* =====================================================================
+     Yardımcı fonksiyonlar
+  ===================================================================== */
+
+  // Ajans adını "ana" + "vurgu" olarak ayırır.
+  // "Yılmaz Gayrimenkul" → { main: "Yılmaz", accent: "Gayrimenkul" }
+  // "Aksu"               → { main: "Aksu",   accent: "" }
+  function splitName(name) {
+    const tokens = (name || '').trim().split(/\s+/);
+    if (tokens.length <= 1) return { main: tokens[0] || '', accent: '' };
+    const accent = tokens.pop();
+    return { main: tokens.join(' '), accent };
+  }
+
+  // HTML etiketlerini temizle (örn. başlıktaki <i> tag'lerini çıkar)
+  function stripHtml(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html || '';
+    return (div.textContent || '').trim();
+  }
+
+  // WhatsApp linki oluştur
+  function buildWhatsappLink(text) {
+    const base = `https://wa.me/${SITE_CONFIG.whatsapp}`;
+    return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+  }
+
+  // Yıldız HTML'i üret (1-5)
+  function buildStars(count) {
+    const safe = Math.max(0, Math.min(5, parseInt(count, 10) || 0));
+    let html = '';
+    for (let i = 0; i < safe; i++) {
+      html += '<i data-lucide="star" class="w-4 h-4 fill-current"></i>';
+    }
+    return html;
+  }
+
+  /* =====================================================================
+     1) STATİK İÇERİĞİ CONFIG'TEN BESLE
+  ===================================================================== */
+
+  function injectStaticContent() {
+    const C = SITE_CONFIG;
+    const { main, accent } = splitName(C.ajansAdi);
+
+    // <title> ve meta description
+    document.getElementById('page-title').textContent = `${C.ajansAdi} — ${C.ajansSlogan}`;
+    document.getElementById('meta-description').setAttribute(
+      'content',
+      `${C.ajansAdi}, ${C.adres} adresinde hizmet veren bir gayrimenkul ajansıdır. ${C.ajansSlogan}.`
+    );
+
+    // Nav logo
+    document.querySelector('.nav-logo-main').textContent = main;
+    document.querySelector('.nav-logo-sub').textContent  = accent;
+
+    // Nav telefon CTA
+    document.getElementById('nav-phone-cta').href = `tel:${C.telefon}`;
+    document.querySelector('.nav-phone-text').textContent = C.telefonGorunum;
+
+    // Mobil menü iletişim
+    const mobPhone = document.getElementById('mob-phone');
+    mobPhone.href = `tel:${C.telefon}`;
+    mobPhone.querySelector('.mob-phone-text').textContent = C.telefonGorunum;
+
+    const mobEmail = document.getElementById('mob-email');
+    mobEmail.href = `mailto:${C.email}`;
+    mobEmail.querySelector('.mob-email-text').textContent = C.email;
+
+    document.getElementById('mob-wa').href = buildWhatsappLink();
+
+    // Hero
+    document.getElementById('hero-bg').src = C.heroFotoUrl;
+    document.getElementById('hero-name-main').textContent = main;
+    document.getElementById('hero-name-accent').textContent = accent;
+    if (!accent) document.getElementById('hero-name-br').style.display = 'none';
+
+    // Hero arama bölge dropdown
+    const bolgeSelect = document.getElementById('search-bolge');
+    C.bolgeler.forEach(b => {
+      const opt = document.createElement('option');
+      opt.className = 'text-ink';
+      opt.textContent = b.ad;
+      bolgeSelect.appendChild(opt);
+    });
+
+    // Hakkımızda — paragraflar
+    const aboutWrap = document.getElementById('about-paragraphs');
+    aboutWrap.innerHTML = C.hakkimizdaParagraflar.map(p => `<p>${p}</p>`).join('');
+
+    // Hakkımızda — kurucu kartı
+    document.getElementById('about-photo').src = C.hakkimizdaFotoUrl;
+    document.getElementById('about-photo').alt = C.kurucu.ad;
+    document.getElementById('kurucu-ad').textContent = C.kurucu.ad;
+    document.getElementById('kurucu-unvan').textContent = C.kurucu.unvan;
+    document.getElementById('kurucu-alinti').textContent = `"${C.kurucu.alinti}"`;
+
+    // İstatistikler — data-counter attribute'unu config'ten ayarla
+    document.querySelectorAll('[data-counter-key]').forEach(el => {
+      const key = el.dataset.counterKey;
+      el.setAttribute('data-counter', C.istatistikler[key] || 0);
+    });
+
+    // CTA arka plan + telefon
+    document.getElementById('cta-bg').src = C.ctaFotoUrl;
+    const ctaPhone = document.getElementById('cta-phone');
+    ctaPhone.href = `tel:${C.telefon}`;
+    ctaPhone.querySelector('.cta-phone-text').textContent = C.telefonGorunum;
+
+    // İletişim bölümü
+    document.getElementById('contact-adres').innerHTML = C.adres.replace(/, /g, ',<br />');
+
+    const cPhone = document.getElementById('contact-phone');
+    cPhone.href = `tel:${C.telefon}`;
+    cPhone.textContent = C.telefonGorunum;
+
+    const cEmail = document.getElementById('contact-email');
+    cEmail.href = `mailto:${C.email}`;
+    cEmail.textContent = C.email;
+
+    document.getElementById('contact-hours').innerHTML = [
+      C.calismaSaatleri.haftaici,
+      C.calismaSaatleri.cumartesi,
+      C.calismaSaatleri.pazar
+    ].filter(Boolean).join('<br />');
+
+    document.getElementById('contact-wa').href = buildWhatsappLink('Merhaba, bilgi almak istiyorum.');
+
+    // Harita
+    const { lat, lng } = C.haritaKoordinat;
+    document.getElementById('map-frame').src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+
+    // Footer
+    document.querySelector('.footer-logo-main').textContent = main;
+    document.querySelector('.footer-logo-sub').textContent  = accent;
+    document.getElementById('footer-slogan').textContent = `${C.ajansSlogan}. Konut, villa, arsa ve ticari portföy yönetimi.`;
+
+    document.getElementById('social-instagram').href = C.sosyalMedya.instagram || '#';
+    document.getElementById('social-facebook').href  = C.sosyalMedya.facebook  || '#';
+    document.getElementById('social-whatsapp').href  = buildWhatsappLink();
+
+    document.getElementById('footer-adres').textContent = C.adres;
+
+    const fPhone = document.getElementById('footer-phone');
+    fPhone.href = `tel:${C.telefon}`;
+    fPhone.textContent = C.telefonGorunum;
+
+    const fEmail = document.getElementById('footer-email');
+    fEmail.href = `mailto:${C.email}`;
+    fEmail.textContent = C.email;
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelector('.footer-copyright-name').textContent = C.ajansAdi;
+    document.getElementById('designer-name').textContent = C.tasarimciAdi;
+  }
+
+  /* =====================================================================
+     2) İLAN KARTLARINI RENDER ET
+     ============================================================
+     6 ilan için 3 farklı bento düzeni:
+       index 0      → büyük "feature" kart
+       index 1      → yatay kart, fotoğraf solda (açık zemin)
+       index 2      → yatay kart, fotoğraf sağda (koyu zemin)
+       index 3-5    → dikey kompakt kart
+  ===================================================================== */
+
+  function tplFeature(ilan, i) {
+    const etiketHtml = ilan.etiket
+      ? `<span class="bg-gold-500 text-forest-950 text-[10px] tracking-[0.2em] uppercase font-medium px-3 py-1.5 rounded-full">${ilan.etiket}</span>`
+      : '';
+    const banyoHtml = ilan.banyo
+      ? `<span class="flex items-center gap-2"><i data-lucide="bath" class="w-3.5 h-3.5 text-gold-400"></i> ${ilan.banyo} Banyo</span>`
+      : '';
+    return `
+      <article class="listing-card group relative col-span-12 md:col-span-7 md:row-span-2 bg-forest-900 text-cream-100 rounded-2xl overflow-hidden cursor-pointer reveal" data-listing="${i}">
+        <div class="img-wrap aspect-[4/5] md:aspect-auto md:h-full">
+          <img src="${ilan.fotolar[0]}" alt="${stripHtml(ilan.baslik)}" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/15 to-transparent"></div>
+        <div class="absolute top-5 left-5 flex items-center gap-2">
+          ${etiketHtml}
+          <span class="bg-cream-50/15 backdrop-blur-sm text-cream-100 text-[10px] tracking-[0.2em] uppercase font-medium px-3 py-1.5 rounded-full">${ilan.tip}</span>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+          <p class="text-[11px] tracking-[0.28em] uppercase text-gold-400 mb-3">${ilan.konum}</p>
+          <h3 class="font-serif-display text-3xl md:text-5xl tracking-editorial-tight leading-[1.05] mb-4">${ilan.baslik}</h3>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-cream-100/80 mb-6">
+            <span class="flex items-center gap-2"><i data-lucide="square" class="w-3.5 h-3.5 text-gold-400"></i> ${ilan.m2}</span>
+            <span class="flex items-center gap-2"><i data-lucide="bed" class="w-3.5 h-3.5 text-gold-400"></i> ${ilan.odaSayisi}</span>
+            ${banyoHtml}
+          </div>
+          <div class="flex items-end justify-between gap-4">
+            <p class="font-serif-display text-2xl md:text-4xl text-cream-50">${ilan.fiyat}</p>
+            <span class="inline-flex items-center gap-2 text-[12px] tracking-[0.15em] uppercase text-cream-50 group-hover:text-gold-400 transition-colors">
+              Detayları Gör <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function tplSideLight(ilan, i) {
+    const banyoHtml = ilan.banyo
+      ? `<span class="text-ink/20">·</span><span>${ilan.banyo} Banyo</span>`
+      : '';
+    return `
+      <article class="listing-card group relative col-span-12 md:col-span-5 bg-cream-100 rounded-2xl overflow-hidden cursor-pointer reveal reveal-delay-1" data-listing="${i}">
+        <div class="grid grid-cols-12 h-full">
+          <div class="img-wrap col-span-12 md:col-span-7 aspect-[4/3] md:aspect-auto">
+            <img src="${ilan.fotolar[0]}" alt="${stripHtml(ilan.baslik)}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="col-span-12 md:col-span-5 p-6 md:p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-forest-900 text-cream-100 text-[10px] tracking-[0.2em] uppercase font-medium px-2.5 py-1 rounded-full mb-4">${ilan.tip}</span>
+              <p class="text-[10px] tracking-[0.28em] uppercase text-gold-700 mb-2">${ilan.konum}</p>
+              <h3 class="font-serif-display text-2xl md:text-[26px] tracking-editorial-tight leading-[1.1] mb-4">${ilan.baslik}</h3>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-ink/65">
+                <span>${ilan.m2}</span><span class="text-ink/20">·</span>
+                <span>${ilan.odaSayisi}</span>
+                ${banyoHtml}
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-ink/10 flex items-end justify-between">
+              <p class="font-serif-display text-xl md:text-2xl">${ilan.fiyat}</p>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-forest-900"></i>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function tplSideDark(ilan, i) {
+    const banyoHtml = ilan.banyo
+      ? `<span class="text-cream-100/20">·</span><span>${ilan.banyo} Banyo</span>`
+      : '';
+    return `
+      <article class="listing-card group relative col-span-12 md:col-span-5 bg-forest-800 text-cream-100 rounded-2xl overflow-hidden cursor-pointer reveal reveal-delay-2" data-listing="${i}">
+        <div class="grid grid-cols-12 h-full">
+          <div class="col-span-12 md:col-span-5 p-6 md:p-7 flex flex-col justify-between order-2 md:order-1">
+            <div>
+              <span class="inline-block bg-gold-500 text-forest-950 text-[10px] tracking-[0.2em] uppercase font-medium px-2.5 py-1 rounded-full mb-4">${ilan.tip}</span>
+              <p class="text-[10px] tracking-[0.28em] uppercase text-gold-400 mb-2">${ilan.konum}</p>
+              <h3 class="font-serif-display text-2xl md:text-[26px] tracking-editorial-tight leading-[1.1] mb-4">${ilan.baslik}</h3>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-cream-100/70">
+                <span>${ilan.m2}</span><span class="text-cream-100/20">·</span>
+                <span>${ilan.odaSayisi}</span>
+                ${banyoHtml}
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-cream-100/15 flex items-end justify-between">
+              <p class="font-serif-display text-xl md:text-2xl">${ilan.fiyat}</p>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-cream-100"></i>
+            </div>
+          </div>
+          <div class="img-wrap col-span-12 md:col-span-7 aspect-[4/3] md:aspect-auto order-1 md:order-2">
+            <img src="${ilan.fotolar[0]}" alt="${stripHtml(ilan.baslik)}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function tplCompact(ilan, i, delayClass) {
+    const banyoHtml = ilan.banyo
+      ? `<span class="text-ink/20">·</span><span>${ilan.banyo} Banyo</span>`
+      : '';
+    return `
+      <article class="listing-card group relative col-span-12 md:col-span-4 bg-cream-100 rounded-2xl overflow-hidden cursor-pointer reveal ${delayClass}" data-listing="${i}">
+        <div class="img-wrap aspect-[4/5]">
+          <img src="${ilan.fotolar[0]}" alt="${stripHtml(ilan.baslik)}" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5 md:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] tracking-[0.28em] uppercase text-gold-700">${ilan.konum}</span>
+            <span class="bg-forest-900 text-cream-100 text-[10px] tracking-[0.2em] uppercase font-medium px-2.5 py-1 rounded-full">${ilan.tip}</span>
+          </div>
+          <h3 class="font-serif-display text-xl md:text-2xl tracking-editorial-tight leading-tight mb-3">${ilan.baslik}</h3>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink/60 mb-4">
+            <span>${ilan.m2}</span><span class="text-ink/20">·</span>
+            <span>${ilan.odaSayisi}</span>
+            ${banyoHtml}
+          </div>
+          <div class="flex items-end justify-between border-t border-ink/10 pt-4">
+            <p class="font-serif-display text-lg md:text-xl">${ilan.fiyat}</p>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderListings() {
+    const grid = document.getElementById('listings-grid');
+    const compactDelays = ['', 'reveal-delay-1', 'reveal-delay-2'];
+    const html = SITE_CONFIG.ilanlar.map((ilan, i) => {
+      if (i === 0) return tplFeature(ilan, i);
+      if (i === 1) return tplSideLight(ilan, i);
+      if (i === 2) return tplSideDark(ilan, i);
+      return tplCompact(ilan, i, compactDelays[(i - 3) % compactDelays.length]);
+    }).join('');
+    grid.innerHTML = html;
+
+    grid.querySelectorAll('[data-listing]').forEach(card => {
+      card.addEventListener('click', () => openListing(parseInt(card.dataset.listing, 10)));
+    });
+  }
+
+  /* =====================================================================
+     3) BÖLGE KARTLARINI RENDER ET
+  ===================================================================== */
+
+  function renderAreas() {
+    const grid = document.getElementById('areas-grid');
+    const delays = ['', 'reveal-delay-1', 'reveal-delay-2'];
+    grid.innerHTML = SITE_CONFIG.bolgeler.map((b, i) => `
+      <a href="#contact" class="area-card group relative aspect-[3/4] md:aspect-[4/5] overflow-hidden rounded-xl reveal ${delays[i % 3]}">
+        <img src="${b.fotoUrl}" alt="${b.ad}" class="area-img w-full h-full object-cover" loading="lazy" />
+        <div class="area-overlay absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-5 md:p-6">
+          <p class="text-[10px] tracking-[0.28em] uppercase text-gold-400 mb-1">Bölge</p>
+          <h3 class="font-serif-display text-2xl md:text-3xl">${b.ad}</h3>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  /* =====================================================================
+     4) MÜŞTERİ YORUMLARINI RENDER ET
+  ===================================================================== */
+
+  function renderTestimonials() {
+    const grid = document.getElementById('testimonials-grid');
+    const delays = ['', 'reveal-delay-1', 'reveal-delay-2'];
+    grid.innerHTML = SITE_CONFIG.yorumlar.map((y, i) => `
+      <article class="bg-cream-50 p-8 md:p-10 rounded-2xl flex flex-col reveal ${delays[i % 3]}">
+        <div class="flex items-center gap-1 text-gold-500 mb-6">
+          ${buildStars(y.puan)}
+        </div>
+        <p class="font-serif-display text-xl md:text-[22px] leading-snug tracking-editorial mb-8 flex-1">
+          "${y.yorum}"
+        </p>
+        <div class="pt-6 border-t border-ink/10">
+          <p class="font-medium text-[15px]">${y.isim}</p>
+          ${y.altYazi ? `<p class="text-[12px] text-ink/55 mt-0.5">${y.altYazi}</p>` : ''}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  /* =====================================================================
+     5) MODAL: İLAN DETAYI
+  ===================================================================== */
+
+  const modal = document.getElementById('listing-modal');
+  let currentImages = []; let currentIndex = 0;
+
+  function openListing(index) {
+    const data = SITE_CONFIG.ilanlar[index];
+    if (!data) return;
+    currentImages = data.fotolar || [];
+    currentIndex = 0;
+
+    document.getElementById('m-type').textContent = data.tip;
+    document.getElementById('m-area').textContent = data.konum;
+    document.getElementById('m-title').innerHTML = data.baslik;
+    document.getElementById('m-location').textContent = data.konumDetay || data.konum;
+    document.getElementById('m-price').textContent = data.fiyat;
+    document.getElementById('m-sqm').textContent = data.m2 || '—';
+    document.getElementById('m-rooms').textContent = data.odaSayisi || '—';
+    document.getElementById('m-baths').textContent = data.banyo || '—';
+    document.getElementById('m-floor').textContent = data.kat || '—';
+    document.getElementById('m-heating').textContent = data.isitma || '—';
+    document.getElementById('m-parking').textContent = data.otopark || '—';
+
+    document.getElementById('m-desc').innerHTML =
+      (data.aciklama || []).map(p => `<p>${p}</p>`).join('');
+
+    const waText = `Merhaba, "${stripHtml(data.baslik)}" ilanı hakkında bilgi almak istiyorum.`;
+    document.getElementById('m-whatsapp').href = buildWhatsappLink(waText);
+    document.getElementById('m-phone').href = `tel:${SITE_CONFIG.telefon}`;
+
+    renderGallery();
+    modal.classList.add('open');
+    document.body.classList.add('modal-locked');
+    lucide.createIcons();
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.classList.remove('modal-locked');
+  }
+
+  function renderGallery() {
+    if (!currentImages.length) return;
+    document.getElementById('modal-img').src = currentImages[currentIndex];
+    const thumbs = document.getElementById('modal-thumbs');
+    thumbs.innerHTML = currentImages.map((src, i) =>
+      `<button class="gal-thumb w-2 h-2 rounded-full bg-cream-50 ${i===currentIndex?'active':''}" onclick="goToImage(${i})" aria-label="Görsel ${i+1}"></button>`
+    ).join('');
+  }
+  function modalNext() { currentIndex = (currentIndex + 1) % currentImages.length; renderGallery(); }
+  function modalPrev() { currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length; renderGallery(); }
+  function goToImage(i) { currentIndex = i; renderGallery(); }
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') modalNext();
+    if (e.key === 'ArrowLeft') modalPrev();
+  });
+
+  (function() {
+    const gallery = document.getElementById('modal-gallery');
+    let sx = 0, sy = 0, ex = 0, ey = 0;
+    gallery.addEventListener('touchstart', (e) => {
+      sx = e.changedTouches[0].screenX; sy = e.changedTouches[0].screenY;
+    }, { passive: true });
+    gallery.addEventListener('touchend', (e) => {
+      ex = e.changedTouches[0].screenX; ey = e.changedTouches[0].screenY;
+      const dx = ex - sx, dy = ey - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) modalNext(); else modalPrev();
+      }
+    });
+  })();
+
+  /* =====================================================================
+     6) NAV SCROLL, MOBİL MENÜ
+  ===================================================================== */
+
+  const nav = document.getElementById('site-nav');
+  function applyNavStyle() {
+    const navText = document.querySelectorAll('.nav-text');
+    const navLogo = document.querySelectorAll('.nav-logo');
+    const navCta = document.querySelector('.nav-cta');
+    const scrolled = window.scrollY > 40;
+    if (scrolled) {
+      nav.classList.add('bg-cream-50/95','backdrop-blur-md','border-b','border-ink/5','shadow-sm');
+      navText.forEach(el => { el.classList.remove('text-cream-100'); el.classList.add('text-ink'); });
+      navLogo.forEach(el => { el.classList.remove('text-cream-100'); el.classList.add('text-ink'); });
+      if (navCta) {
+        navCta.classList.remove('text-cream-100','border-cream-100/30','hover:border-cream-100');
+        navCta.classList.add('text-forest-900','border-forest-900/30','hover:bg-forest-900','hover:text-cream-50','hover:border-forest-900');
+      }
+    } else {
+      nav.classList.remove('bg-cream-50/95','backdrop-blur-md','border-b','border-ink/5','shadow-sm');
+      navText.forEach(el => { el.classList.add('text-cream-100'); el.classList.remove('text-ink'); });
+      navLogo.forEach(el => { el.classList.add('text-cream-100'); el.classList.remove('text-ink'); });
+      if (navCta) {
+        navCta.classList.add('text-cream-100','border-cream-100/30','hover:border-cream-100');
+        navCta.classList.remove('text-forest-900','border-forest-900/30','hover:bg-forest-900','hover:text-cream-50','hover:border-forest-900');
+      }
+    }
+  }
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  function toggleMenu(force) {
+    const open = force !== undefined ? force : !mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  /* =====================================================================
+     7) SCROLL REVEAL + SAYAÇLAR
+  ===================================================================== */
+
+  function observeReveals() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+
+  function observeCounters() {
+    const counterIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const target = parseInt(el.getAttribute('data-counter'), 10);
+          const duration = 1600;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.floor(target * eased).toLocaleString('tr-TR');
+            if (p < 1) requestAnimationFrame(tick); else el.textContent = target.toLocaleString('tr-TR');
+          }
+          requestAnimationFrame(tick);
+          counterIO.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-counter]').forEach(c => counterIO.observe(c));
+  }
+
+  /* =====================================================================
+     8) TOAST + İLETİŞİM FORMU
+  ===================================================================== */
+
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toast-text');
+  let toastTimer;
+  function showToast(message) {
+    if (message) toastText.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+  }
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    showToast('Mesajınız iletildi, en kısa sürede dönüş yapılacaktır.');
+    e.target.reset();
+  }
+
+  /* =====================================================================
+     SAYFA BAŞLATMA
+  ===================================================================== */
+
+  injectStaticContent();
+  renderListings();
+  renderAreas();
+  renderTestimonials();
+
+  applyNavStyle();
+  window.addEventListener('scroll', applyNavStyle, { passive: true });
+
+  hamburger.addEventListener('click', () => toggleMenu());
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  lucide.createIcons();
+  observeReveals();
+  observeCounters();
+</script>
+</body>
+</html>
